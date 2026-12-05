@@ -28,12 +28,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install browser
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
       - name: Fetch EGX
         run: |
+          node scripts/grab.mjs /tmp/egx.html
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.probe }}" = "true" ]; then
-            node scripts/fetch.mjs --probe
+            node scripts/fetch.mjs --html /tmp/egx.html --live --probe
           else
-            node scripts/fetch.mjs
+            node scripts/fetch.mjs --html /tmp/egx.html --live
           fi
       - name: Commit data
         run: |
