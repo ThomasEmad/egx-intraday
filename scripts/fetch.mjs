@@ -41,7 +41,7 @@ export function parse(html) {
 async function main() {
   const now = cairo();
   if (live && !force && !probe) {
-    const open = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(now.wd) && now.min >= 600 && now.min <= 930;
+    const open = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(now.wd) && now.min >= 600 && now.min <= 885;
     if (!open) { console.log(`outside session window (${now.wd} ${now.date} ${Math.floor(now.min / 60)}:${String(now.min % 60).padStart(2, '0')} Cairo), nothing to do`); return; }
   }
   let html;
