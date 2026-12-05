@@ -16,7 +16,7 @@
   }
   function inSessionNow() {
     const p = cairoParts(new Date()); const m = (Number(p.hour) % 24) * 60 + Number(p.minute);
-    return ['Sun','Mon','Tue','Wed','Thu'].includes(p.weekday) && m >= 600 && m < 930;
+    return ['Sun','Mon','Tue','Wed','Thu'].includes(p.weekday) && m >= 600 && m < 885;
   }
   const ratio = (r, m) => { const i = m === 'q' ? r.iq : r.iv, t = m === 'q' ? r.tq : r.tv; return t > 0 ? (i / t) * 100 : null; };
   const pct = (x) => x.toFixed(1);
@@ -96,7 +96,7 @@ ${st.dates.length > 1 ? `<div class="sx-meta"><select id="sess" aria-label="اخ
 <div class="sx-count">${list.length === rows.length ? `${rows.length} سهم، تداول منها ${traded}` : `${list.length} من ${rows.length} سهم`}</div>
 ${list.length === 0 ? '<div class="sx-empty">لا توجد أسهم تطابق هذا البحث أو هذا الحد الأدنى للقيمة.</div>' : `<div class="sx-list">${list.slice(0, st.shown).map(card).join('')}</div>`}
 ${list.length > st.shown ? `<button type="button" class="sx-more" id="more">عرض المزيد (${list.length - st.shown})</button>` : ''}
-<footer class="sx-foot"><div><b>المصدر:</b> البورصة المصرية، egx.com.eg، صفحة Intraday Trading Statistics. كل الأرقام منشورة من البورصة كما هي.</div><div><b>الحساب:</b> النسبة = الزيرو ÷ الإجمالي، بالكمية أو بالقيمة حسب الاختيار. هذه القسمة هي الشيء الوحيد المحسوب هنا. الزيرو هو ما اشتُري وبيع داخل نفس الجلسة (عمود INTRA_DAY في البورصة).</div><div><b>التغطية:</b> ${rows.length} شركة في الصفحة المصدر، تداول منها ${traded}، والباقي (${rows.length - traded}) بلا تداول وبلا نسبة. الرمز ظاهر لـ ${rows.length - noTk} سهم فقط، والاسم العربي لـ ${rows.length - noAr} سهم، والباقي بالاسم الإنجليزي كما نشرته البورصة.</div><div><b>التحديث:</b> يقرأ خادم تلقائي صفحة البورصة كل 10 دقائق تقريباً أثناء الجلسة (10:00 إلى 15:00 بتوقيت القاهرة، من الأحد إلى الخميس) ويحفظ النتيجة في ملف. زر التحديث هنا يعيد قراءة هذا الملف فقط ولا يتصل بالبورصة. قد تتأخر القراءة بضع دقائق عن موعدها.${isLatest ? '' : ' الجلسة المعروضة من الأرشيف.'}</div></footer></div>`;
+<footer class="sx-foot"><div><b>المصدر:</b> البورصة المصرية، egx.com.eg، صفحة Intraday Trading Statistics. كل الأرقام منشورة من البورصة كما هي.</div><div><b>الحساب:</b> النسبة = الزيرو ÷ الإجمالي، بالكمية أو بالقيمة حسب الاختيار. هذه القسمة هي الشيء الوحيد المحسوب هنا. الزيرو هو ما اشتُري وبيع داخل نفس الجلسة (عمود INTRA_DAY في البورصة).</div><div><b>التغطية:</b> ${rows.length} شركة في الصفحة المصدر، تداول منها ${traded}، والباقي (${rows.length - traded}) بلا تداول وبلا نسبة. الرمز ظاهر لـ ${rows.length - noTk} سهم فقط، والاسم العربي لـ ${rows.length - noAr} سهم، والباقي بالاسم الإنجليزي كما نشرته البورصة.</div><div><b>التحديث:</b> يقرأ خادم تلقائي صفحة البورصة كل 15 دقيقة تقريباً أثناء الجلسة (10:00 إلى 14:30 بتوقيت القاهرة، من الأحد إلى الخميس) ويحفظ النتيجة في ملف. زر التحديث هنا يعيد قراءة هذا الملف فقط ولا يتصل بالبورصة. قد تتأخر القراءة بضع دقائق عن موعدها.${isLatest ? '' : ' الجلسة المعروضة من الأرشيف.'}</div></footer></div>`;
     bind();
     if (keep === 'q') { const el = document.getElementById('q'); el.focus(); el.setSelectionRange(caret, caret); }
   }
