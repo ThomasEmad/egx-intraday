@@ -6,6 +6,7 @@ const URL_ = 'https://egx.com.eg/en/InradayTradingStatistics.aspx';
 const args = process.argv.slice(2);
 const htmlFile = args.includes('--html') ? args[args.indexOf('--html') + 1] : null;
 const force = args.includes('--force');
+const live = !htmlFile || args.includes('--live'); // --html with --live: a page grabbed just now by scripts/grab.mjs
 const probe = args.includes('--probe'); // fetch and parse only, write nothing
 
 function cairo(d = new Date()) {
@@ -39,7 +40,7 @@ export function parse(html) {
 
 async function main() {
   const now = cairo();
-  if (!htmlFile && !force && !probe) {
+  if (live && !force && !probe) {
     const open = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(now.wd) && now.min >= 600 && now.min <= 930;
     if (!open) { console.log(`outside session window (${now.wd} ${now.date} ${Math.floor(now.min / 60)}:${String(now.min % 60).padStart(2, '0')} Cairo), nothing to do`); return; }
   }
@@ -73,7 +74,7 @@ async function main() {
   if (probe) { console.log(`EGX_FETCH_RESULT: PROBE_OK ${rows.length} companies, total value ${totals.tv}`); return; }
   if (totals.tv === 0) { console.log('no trading yet, nothing to save'); return; }
 
-  const date = htmlFile ? (args.includes('--date') ? args[args.indexOf('--date') + 1] : now.date) : now.date;
+  const date = args.includes('--date') ? args[args.indexOf('--date') + 1] : now.date;
   const idx = existsSync('data/index.json') ? JSON.parse(readFileSync('data/index.json', 'utf8')) : { dates: [] };
   const prev = idx.dates.filter((d) => d !== date).sort().pop();
   if (prev && !force) {
