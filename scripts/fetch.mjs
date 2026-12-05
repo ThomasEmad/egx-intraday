@@ -57,6 +57,12 @@ async function main() {
     if (!res.ok) { process.exitCode = 2; return; }
     html = await res.text();
   }
+  if (!html.includes('ctl00_C_M_GridView2')) {
+    const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
+    console.log(`EGX_FETCH_RESULT: NO_TABLE html length ${html.length}, title: ${title.trim().slice(0, 120)}`);
+    console.log('start of page: ' + html.replace(/\s+/g, ' ').slice(0, 400));
+    process.exitCode = 3; return;
+  }
   const { rows, totals } = parse(html);
   console.log(`parsed ${rows.length} rows`);
   if (rows.length < 150 || !totals) { console.log('EGX_FETCH_RESULT: PAGE_CHANGED (too few rows or no total row)'); process.exitCode = 3; return; }
