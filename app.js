@@ -16,7 +16,7 @@
   }
   function inSessionNow() {
     const p = cairoParts(new Date()); const m = (Number(p.hour) % 24) * 60 + Number(p.minute);
-    return ['Sun','Mon','Tue','Wed','Thu'].includes(p.weekday) && m >= 600 && m < 885;
+    return ['Sun','Mon','Tue','Wed','Thu'].includes(p.weekday) && m >= 600 && m < 870;
   }
   const ratio = (r, m) => { const i = m === 'q' ? r.iq : r.iv, t = m === 'q' ? r.tq : r.tv; return t > 0 ? (i / t) * 100 : null; };
   const pct = (x) => x.toFixed(1);
