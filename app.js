@@ -2,7 +2,7 @@
   const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const nf = new Intl.NumberFormat('en-US');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const st = { snap: null, bul: null, names: {}, dates: [], metric: 'q', minV: 0, sort: 'hi', q: '', shown: 30, open: new Set(), cache: {}, readAt: null, note: '', warn: false, busy: false, per: null };
+  const st = { snap: null, bul: null, names: {}, dates: [], metric: 'q', minV: 0, sort: 'hi', q: '', shown: 30, open: new Set(), cache: {}, readAt: null, note: '', warn: false, busy: false, per: null, slugs: {}, dlog: {} };
   const app = document.getElementById('app');
 
   const arDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
@@ -34,6 +34,16 @@
   async function bulletin(date) {
     try { const b = await getJSON('data/bulletin-' + date + '.json'); return b && b.stocks ? b : null; } catch (e) { return null; }
   }
+  async function depthData() {
+    try { st.slugs = await getJSON('data/depth-slugs.json'); } catch (e) { st.slugs = {}; }
+    try {
+      const r = await fetch('data/depth-log.jsonl?t=' + Date.now(), { cache: 'no-store' });
+      const t = r.ok ? await r.text() : '';
+      const m = {};
+      t.split('\n').forEach((l) => { if (!l.trim()) return; try { const o = JSON.parse(l); if (o.name && (!m[o.name] || o.readAt > m[o.name].readAt)) m[o.name] = o; } catch (e) {} });
+      st.dlog = m;
+    } catch (e) { st.dlog = {}; }
+  }
   async function period() {
     try { const p = await getJSON('data/period-avg.json'); return p && p.rows ? p : null; } catch (e) { return null; }
   }
@@ -52,6 +62,7 @@
       if (!st.snap || st.snap.date === latest.date || first) st.snap = latest;
       st.bul = await bulletin(st.snap.date);
       if (!st.per) st.per = await period();
+      if (first) await depthData();
       st.readAt = new Date();
       st.note = first ? '' : (changed ? 'تم تحديث الأرقام.' : 'لا توجد قراءة أحدث من البورصة بعد.');
     } catch (e) {
@@ -80,6 +91,7 @@
 <div class="sx-grid"><div><div class="l">إجمالي كمية الجلسة</div><div class="v">${num(nf.format(r.tq))}</div></div><div><div class="l">كمية الزيرو للجلسة</div><div class="v">${num(nf.format(r.iq))}</div></div><div><div class="l">إجمالي القيمة (جنيه)</div><div class="v">${num(nf.format(r.tv))}</div></div><div><div class="l">قيمة الزيرو للجلسة (جنيه)</div><div class="v">${num(nf.format(r.iv))}</div></div></div>
 ${(() => { const b = st.bul && st.bul.stocks ? st.bul.stocks[r.en] : null; if (!b || !b.t) return ''; return `<div class="sx-post"><div class="sx-post-h">إغلاق النشرة اليومية، بعد الجلسة، بدون الصفقات الخاصة</div><div class="sx-grid"><div><div class="l">عدد الصفقات</div><div class="v">${num(nf.format(b.t))}</div></div><div><div class="l">متوسط قيمة الصفقة (جنيه)</div><div class="v">${num(nf.format(Math.round(b.v / b.t)))}</div></div></div></div>`; })()}
 ${(() => { const p = st.per; if (!p) return ''; const v = p.rows[r.en]; if (!v || !v.t) return ''; const src = v.s === 'sme' ? 'سوق الشركات الصغيرة والمتوسطة' : 'السوق الرئيسي'; return `<div class="sx-per"><div class="sx-per-h"><span class="sx-per-chip">متوسط فترة</span>متوسط عدد الصفقات اليومي، ليس عدد صفقات الجلسة</div><div class="sx-grid"><div><div class="l">متوسط الصفقات اليومي</div><div class="v">${num(nf.format(v.t))}</div></div>${v.d ? `<div><div class="l">جلسات الفترة</div><div class="v">${num(nf.format(v.d))}</div></div>` : ''}</div><div class="sx-per-p">${src}، تقرير البورصة الدوري، الفترة ${p.main.periodAr}</div></div>`; })()}
+${(() => { const slug = st.slugs[r.en]; const g = st.dlog[r.en]; if (!slug && !g) return ''; const fq = (n) => nf.format(n); const gd = g ? new Date(g.readAt) : null; return `<div class="sx-dep"><div class="sx-dep-h"><span class="sx-dep-chip">دفتر الأوامر</span>أوامر معلقة، وليست صفقات منفذة. الكمية بالأسهم، وليست بالجنيه</div>${g ? `<div class="sx-grid"><div><div class="l">إجمالي كمية الطلب (أسهم)</div><div class="v">${num(fq(g.bidQty))}</div></div><div><div class="l">إجمالي كمية العرض (أسهم)</div><div class="v">${num(fq(g.askQty))}</div></div><div><div class="l">الفرق: طلب ناقص عرض (أسهم)</div><div class="v">${num(fq(g.diff))}</div></div></div><div class="sx-dep-p">آخر قراءة مسجلة: ${arStamp(gd)} بتوقيت القاهرة، ${g.session === 'closed' ? 'السوق مغلق، دفتر الإغلاق المجمد' : 'السوق مفتوح'}. الكميات كما تعرضها egx.news مقربة لأقرب 0.1 ألف سهم. المصدر: egx.news</div>` : `<div class="sx-dep-p">لا توجد قراءة مسجلة لهذا السهم.</div>`}${slug ? `<a class="sx-dep-a" href="https://egx.news/ar/stock/${esc(slug)}" target="_blank" rel="noopener noreferrer">افتح دفتر الأوامر الحي على egx.news</a>` : ''}</div>`; })()}
 <button type="button" class="sx-tog" data-chart="${esc(r.en)}" aria-expanded="${open}">${open ? 'إخفاء الرسم' : 'نسبة هذا السهم عبر الجلسات'}</button>${open ? chart(r.en) : ''}</article>`;
   }
 
