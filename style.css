@@ -78,3 +78,12 @@ body { background: #14161b; }
 .sx-flow { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
 .sx-flow-h { font-size:11.5px; color:var(--ink2); margin-bottom:8px; }
 .sx-flow-f { margin-top:8px; font-size:11px; color:var(--ink3); line-height:1.7; }
+
+
+.sx-per { margin-top:10px; padding:10px 12px; border:1px solid rgba(201,168,106,.45); border-radius:14px; background:rgba(201,168,106,.06); }
+.sx-per-h { font-size:11.5px; color:#d8bc86; margin-bottom:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.sx-per-chip { font-size:10.5px; padding:1px 8px; border-radius:999px; background:rgba(201,168,106,.16); color:#e3c894; border:1px solid rgba(201,168,106,.35); }
+.sx-per .sx-grid { gap:8px 14px; }
+.sx-per .l { font-size:11px; color:var(--ink3); }
+.sx-per .v { font-size:18px; font-weight:700; color:#e3c894; }
+.sx-per-p { margin-top:8px; font-size:11px; color:var(--ink3); }
