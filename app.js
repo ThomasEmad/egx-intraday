@@ -2,7 +2,7 @@
   const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const nf = new Intl.NumberFormat('en-US');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const st = { snap: null, bul: null, names: {}, dates: [], metric: 'q', minV: 0, sort: 'hi', q: '', shown: 30, open: new Set(), cache: {}, readAt: null, note: '', warn: false, busy: false };
+  const st = { snap: null, bul: null, names: {}, dates: [], metric: 'q', minV: 0, sort: 'hi', q: '', shown: 30, open: new Set(), cache: {}, readAt: null, note: '', warn: false, busy: false, per: null };
   const app = document.getElementById('app');
 
   const arDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
@@ -34,6 +34,9 @@
   async function bulletin(date) {
     try { const b = await getJSON('data/bulletin-' + date + '.json'); return b && b.stocks ? b : null; } catch (e) { return null; }
   }
+  async function period() {
+    try { const p = await getJSON('data/period-avg.json'); return p && p.rows ? p : null; } catch (e) { return null; }
+  }
   function rowsOf(snap) {
     return snap.rows.map((r) => { const n = st.names[r.en] || {}; return { ...r, ar: n.ar || null, tk: n.tk || null, traded: r.tv > 0 }; });
   }
@@ -48,6 +51,7 @@
       st.dates = idx.dates;
       if (!st.snap || st.snap.date === latest.date || first) st.snap = latest;
       st.bul = await bulletin(st.snap.date);
+      if (!st.per) st.per = await period();
       st.readAt = new Date();
       st.note = first ? '' : (changed ? 'تم تحديث الأرقام.' : 'لا توجد قراءة أحدث من البورصة بعد.');
     } catch (e) {
@@ -75,6 +79,7 @@
 <div class="sx-track" aria-hidden="true"><div class="sx-fill" style="width:${x || 0}%"></div></div>
 <div class="sx-grid"><div><div class="l">إجمالي كمية الجلسة</div><div class="v">${num(nf.format(r.tq))}</div></div><div><div class="l">كمية الزيرو للجلسة</div><div class="v">${num(nf.format(r.iq))}</div></div><div><div class="l">إجمالي القيمة (جنيه)</div><div class="v">${num(nf.format(r.tv))}</div></div><div><div class="l">قيمة الزيرو للجلسة (جنيه)</div><div class="v">${num(nf.format(r.iv))}</div></div></div>
 ${(() => { const b = st.bul && st.bul.stocks ? st.bul.stocks[r.en] : null; if (!b || !b.t) return ''; return `<div class="sx-post"><div class="sx-post-h">إغلاق النشرة اليومية، بعد الجلسة، بدون الصفقات الخاصة</div><div class="sx-grid"><div><div class="l">عدد الصفقات</div><div class="v">${num(nf.format(b.t))}</div></div><div><div class="l">متوسط قيمة الصفقة (جنيه)</div><div class="v">${num(nf.format(Math.round(b.v / b.t)))}</div></div></div></div>`; })()}
+${(() => { const p = st.per; if (!p) return ''; const v = p.rows[r.en]; if (!v || !v.t) return ''; const src = v.s === 'sme' ? 'سوق الشركات الصغيرة والمتوسطة' : 'السوق الرئيسي'; return `<div class="sx-per"><div class="sx-per-h"><span class="sx-per-chip">متوسط فترة</span>متوسط عدد الصفقات اليومي، ليس عدد صفقات الجلسة</div><div class="sx-grid"><div><div class="l">متوسط الصفقات في الجلسة</div><div class="v">${num(nf.format(v.t))}</div></div>${v.d ? `<div><div class="l">جلسات الفترة</div><div class="v">${num(nf.format(v.d))}</div></div>` : ''}</div><div class="sx-per-p">${src}، تقرير البورصة الدوري، الفترة ${p.main.periodAr}</div></div>`; })()}
 <button type="button" class="sx-tog" data-chart="${esc(r.en)}" aria-expanded="${open}">${open ? 'إخفاء الرسم' : 'نسبة هذا السهم عبر الجلسات'}</button>${open ? chart(r.en) : ''}</article>`;
   }
 
@@ -102,7 +107,7 @@ ${st.dates.length > 1 ? `<div class="sx-meta"><select id="sess" aria-label="اخ
 <div class="sx-count">${list.length === rows.length ? `${rows.length} سهم، تداول منها ${traded}` : `${list.length} من ${rows.length} سهم`}</div>
 ${list.length === 0 ? '<div class="sx-empty">لا توجد أسهم تطابق هذا البحث أو هذا الحد الأدنى للقيمة.</div>' : `<div class="sx-list">${list.slice(0, st.shown).map(card).join('')}</div>`}
 ${list.length > st.shown ? `<button type="button" class="sx-more" id="more">عرض المزيد (${list.length - st.shown})</button>` : ''}
-<footer class="sx-foot"><div><b>المصدر:</b> البورصة المصرية، egx.com.eg، صفحة Intraday Trading Statistics. كل الأرقام منشورة من البورصة كما هي.</div><div><b>الحساب:</b> النسبة = الزيرو ÷ الإجمالي، بالكمية أو بالقيمة حسب الاختيار. هذه القسمة هي الشيء الوحيد المحسوب هنا. الزيرو هو ما اشتُري وبيع داخل نفس الجلسة (عمود INTRA_DAY في البورصة).</div><div><b>التغطية:</b> ${rows.length} شركة في الصفحة المصدر، تداول منها ${traded}، والباقي (${rows.length - traded}) بلا تداول وبلا نسبة. الرمز ظاهر لـ ${rows.length - noTk} سهم فقط، والاسم العربي لـ ${rows.length - noAr} سهم، والباقي بالاسم الإنجليزي كما نشرته البورصة.</div>${st.bul ? `<div><b>عدد الصفقات ومتوسط قيمة الصفقة:</b> من النشرة اليومية للبورصة (Daily Report) لجلسة ${arDate(st.bul.date)}، الصادرة ${arStamp(new Date(st.bul.issuedAt))} بتوقيت القاهرة، جدول Main Market Stocks Indicators، وهو لا يشمل الصفقات الخاصة. المتوسط = قيمة التداول المنشورة في النشرة ÷ عدد الصفقات المنشور في الصف نفسه، لا من أرقام صفحة الزيرو. ${Object.keys(st.bul.stocks).length} سهماً من المعروض هنا لها صف في النشرة، و${rows.length - rows.filter((r) => st.bul.stocks[r.en]).length} بلا صف فتبقى خاناتها فارغة. مجموع أسهم النشرة لا يساوي إجمالي السوق لأن الصفقات الخاصة مستثناة منها.</div>` : ''}<div><b>التحديث:</b> يقرأ خادم تلقائي صفحة البورصة كل 15 دقيقة تقريباً أثناء الجلسة (10:00 إلى 14:30 بتوقيت القاهرة، من الأحد إلى الخميس) ويحفظ النتيجة في ملف. زر التحديث هنا يعيد قراءة هذا الملف فقط ولا يتصل بالبورصة. قد تتأخر القراءة بضع دقائق عن موعدها.${isLatest ? '' : ' الجلسة المعروضة من الأرشيف.'}</div></footer></div>`;
+<footer class="sx-foot"><div><b>المصدر:</b> البورصة المصرية، egx.com.eg، صفحة Intraday Trading Statistics. كل الأرقام منشورة من البورصة كما هي.</div><div><b>الحساب:</b> النسبة = الزيرو ÷ الإجمالي، بالكمية أو بالقيمة حسب الاختيار. هذه القسمة هي الشيء الوحيد المحسوب هنا. الزيرو هو ما اشتُري وبيع داخل نفس الجلسة (عمود INTRA_DAY في البورصة).</div><div><b>التغطية:</b> ${rows.length} شركة في الصفحة المصدر، تداول منها ${traded}، والباقي (${rows.length - traded}) بلا تداول وبلا نسبة. الرمز ظاهر لـ ${rows.length - noTk} سهم فقط، والاسم العربي لـ ${rows.length - noAr} سهم، والباقي بالاسم الإنجليزي كما نشرته البورصة.</div>${st.bul ? `<div><b>عدد الصفقات ومتوسط قيمة الصفقة:</b> من النشرة اليومية للبورصة (Daily Report) لجلسة ${arDate(st.bul.date)}، الصادرة ${arStamp(new Date(st.bul.issuedAt))} بتوقيت القاهرة، جدول Main Market Stocks Indicators، وهو لا يشمل الصفقات الخاصة. المتوسط = قيمة التداول المنشورة في النشرة ÷ عدد الصفقات المنشور في الصف نفسه، لا من أرقام صفحة الزيرو. ${Object.keys(st.bul.stocks).length} سهماً من المعروض هنا لها صف في النشرة، و${rows.length - rows.filter((r) => st.bul.stocks[r.en]).length} بلا صف فتبقى خاناتها فارغة. مجموع أسهم النشرة لا يساوي إجمالي السوق لأن الصفقات الخاصة مستثناة منها.</div>` : ''}${st.per ? `<div><b>متوسط عدد الصفقات اليومي:</b> من تقرير البورصة الدورية «${esc(st.per.main.title)}» (ملف ${esc(st.per.main.file)})، عمود Average daily No. of Trades (No Deals): متوسط يومي على مدى الفترة ${esc(st.per.main.periodAr)}، وليس عدد صفقات الجلسة المعروضة في الأعلى. المتوسط محسوب على جلسات كل سهم داخل الفترة، وهي 196 جلسة لمعظمها. ملف الشركات الصغيرة والمتوسطة «${esc(st.per.sme.title)}» (ملف ${esc(st.per.sme.file)}) يغطي ${st.per.sme.companies} شركة، ولا واحدة منها في هذه الصفحة، فكل الأرقام هنا من ملف السوق الرئيسي. ${Object.keys(st.per.rows).length} سهماً من ${rows.length} لها صف في تقرير الفترة، والباقي بلا صف فبلا سطر.</div>` : ''}<div><b>التحديث:</b> يقرأ خادم تلقائي صفحة البورصة كل 15 دقيقة تقريباً أثناء الجلسة (10:00 إلى 14:30 بتوقيت القاهرة، من الأحد إلى الخميس) ويحفظ النتيجة في ملف. زر التحديث هنا يعيد قراءة هذا الملف فقط ولا يتصل بالبورصة. قد تتأخر القراءة بضع دقائق عن موعدها.${isLatest ? '' : ' الجلسة المعروضة من الأرشيف.'}</div></footer></div>`;
     bind();
     if (keep === 'q') { const el = document.getElementById('q'); el.focus(); el.setSelectionRange(caret, caret); }
   }
