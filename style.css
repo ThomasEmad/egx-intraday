@@ -87,3 +87,12 @@ body { background: #14161b; }
 .sx-per .l { font-size:11px; color:var(--ink3); }
 .sx-per .v { font-size:18px; font-weight:700; color:#e3c894; }
 .sx-per-p { margin-top:8px; font-size:11px; color:var(--ink3); }
+
+.sx-dep { margin-top:10px; padding:10px 12px; border:1px solid rgba(124,156,255,.45); border-radius:14px; background:rgba(124,156,255,.06); }
+.sx-dep-h { font-size:11.5px; color:#a9bcff; margin-bottom:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.sx-dep-chip { font-size:10.5px; padding:1px 8px; border-radius:999px; background:rgba(124,156,255,.16); color:#bccaff; border:1px solid rgba(124,156,255,.35); }
+.sx-dep .sx-grid { gap:8px 14px; }
+.sx-dep .l { font-size:11px; color:var(--ink3); }
+.sx-dep .v { font-size:18px; font-weight:700; color:#bccaff; }
+.sx-dep-p { margin-top:8px; font-size:11px; color:var(--ink3); }
+.sx-dep-a { display:inline-block; margin-top:10px; padding:9px 14px; min-height:40px; border-radius:12px; border:1px solid rgba(124,156,255,.5); color:#bccaff; text-decoration:none; font-size:13px; }
