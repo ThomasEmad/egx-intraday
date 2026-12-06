@@ -1,0 +1,1024 @@
+{
+"main": {
+"file": "55780",
+"title": "Main Market Year to 27/10/2026 Statistics",
+"periodAr": "من 1 يناير 2026 إلى 27 أكتوبر 2026",
+"days": 196
+},
+"sme": {
+"file": "55720",
+"title": "SMEs Market Year to 21/10/2026 Statistics",
+"periodAr": "من 1 يناير 2026 إلى 21 أكتوبر 2026",
+"companies": 15
+},
+"rows": {
+"Ismailia National Food Industries": {
+"t": 643,
+"s": "main",
+"d": 196
+},
+"Wadi Kom Ombo Land Reclamation": {
+"t": 365,
+"s": "main",
+"d": 196
+},
+"General Company For Land Reclamation,Development & Reconstru": {
+"t": 595,
+"s": "main",
+"d": 196
+},
+"Ismailia Misr Poultry": {
+"t": 700,
+"s": "main",
+"d": 196
+},
+"Cairo Poultry": {
+"t": 1343,
+"s": "main"
+},
+"Mansourah Poultry": {
+"t": 1950,
+"s": "main",
+"d": 196
+},
+"Egypt for Poultry": {
+"t": 836,
+"s": "main",
+"d": 196
+},
+"Al Khair River For Development Agricultural Investment&Envir": {
+"t": 1423,
+"s": "main",
+"d": 196
+},
+"International Agricultural Products": {
+"t": 506,
+"s": "main",
+"d": 196
+},
+"Atlas For Investment and Food Industries": {
+"t": 634,
+"s": "main",
+"d": 196
+},
+"Lotus For Agricultural Investments And Development": {
+"t": 1891,
+"s": "main",
+"d": 196
+},
+"KORRA": {
+"t": 7955,
+"s": "main",
+"d": 94
+},
+"Gogreen for Agricultural Investment": {
+"t": 908,
+"s": "main",
+"d": 196
+},
+"ASEC Company For Mining - ASCOM": {
+"t": 820,
+"s": "main",
+"d": 196
+},
+"Iron And Steel for Mines and Quarries": {
+"t": 1141,
+"s": "main",
+"d": 196
+},
+"Zahraa Maadi Investment & Development": {
+"t": 1974,
+"s": "main",
+"d": 196
+},
+"Arabia Investments Holding": {
+"t": 874,
+"s": "main"
+},
+"GPI For Urban Growth": {
+"t": 529,
+"s": "main",
+"d": 196
+},
+"Ismailia Development and Real Estate Co": {
+"t": 495,
+"s": "main",
+"d": 196
+},
+"Elsaeed Contracting& Real Estate Investment Company SCCD": {
+"t": 798,
+"s": "main",
+"d": 196
+},
+"Giza General Contracting": {
+"t": 723,
+"s": "main",
+"d": 196
+},
+"Tanmiya for Real Estate Investment": {
+"t": 531,
+"s": "main",
+"d": 196
+},
+"Pioneers Properties For Urban Development - PRE Group": {
+"t": 669,
+"s": "main",
+"d": 196
+},
+"M.B Engineering": {
+"t": 493,
+"s": "main",
+"d": 196
+},
+"Nasr Company for Civil Works": {
+"t": 962,
+"s": "main",
+"d": 196
+},
+"Creast Mark For Contracting And Real Estate Development": {
+"t": 1923,
+"s": "main",
+"d": 196
+},
+"Arabian Food Industries DOMTY": {
+"t": 205,
+"s": "main",
+"d": 196
+},
+"Delta Sugar": {
+"t": 608,
+"s": "main"
+},
+"AJWA for Food Industries company Egypt": {
+"t": 354,
+"s": "main",
+"d": 195
+},
+"The Arab Dairy Products Co. Arab Dairy - Panda": {
+"t": 608,
+"s": "main"
+},
+"Sharkia National Food": {
+"t": 364,
+"s": "main",
+"d": 196
+},
+"East Delta Flour Mills": {
+"t": 81,
+"s": "main",
+"d": 196
+},
+"North Cairo Mills": {
+"t": 653,
+"s": "main",
+"d": 196
+},
+"Middle Egypt Flour Mills": {
+"t": 329,
+"s": "main",
+"d": 196
+},
+"South Cairo & Giza Mills & Bakeries": {
+"t": 396,
+"s": "main",
+"d": 196
+},
+"Middle & West Delta Flour Mills": {
+"t": 103,
+"s": "main",
+"d": 196
+},
+"General Silos & Storage": {
+"t": 222,
+"s": "main",
+"d": 196
+},
+"Upper Egypt Flour Mills": {
+"t": 101,
+"s": "main",
+"d": 196
+},
+"Alexandria Flour Mills": {
+"t": 1148,
+"s": "main",
+"d": 196
+},
+"Cairo Oils & Soap": {
+"t": 915,
+"s": "main",
+"d": 196
+},
+"Edita Food Industries S.A.E": {
+"t": 2128,
+"s": "main"
+},
+"Juhayna Food Industries": {
+"t": 1451,
+"s": "main"
+},
+"Obour Land For Food Industries": {
+"t": 877,
+"s": "main",
+"d": 196
+},
+"Alexandria Spinning & Weaving (SPINALEX)": {
+"t": 381,
+"s": "main",
+"d": 196
+},
+"Golden Textiles & Clothes Wool": {
+"t": 2209,
+"s": "main",
+"d": 196
+},
+"Arab Cotton Ginning": {
+"t": 583,
+"s": "main",
+"d": 196
+},
+"Oriental Weavers": {
+"t": 1184,
+"s": "main"
+},
+"El Nasr Clothes & Textiles (Kabo)": {
+"t": 499,
+"s": "main",
+"d": 196
+},
+"Dice Sport & Casual Wear": {
+"t": 1385,
+"s": "main",
+"d": 196
+},
+"Eastern Company": {
+"t": 1019,
+"s": "main"
+},
+"National Printing": {
+"t": 322,
+"s": "main",
+"d": 196
+},
+"Delta For Printing & Packaging": {
+"t": 977,
+"s": "main",
+"d": 196
+},
+"Egyptian International Pharmaceuticals (EIPICO)": {
+"t": 2028,
+"s": "main"
+},
+"Minapharm Pharmaceuticals": {
+"t": 153,
+"s": "main",
+"d": 196
+},
+"Alexandria Mineral Oils Company": {
+"t": 2951,
+"s": "main"
+},
+"October Pharma": {
+"t": 457,
+"s": "main",
+"d": 196
+},
+"Sidi Kerir Petrochemicals - SIDPEC": {
+"t": 1905,
+"s": "main"
+},
+"Universal For Paper and Packaging Materials (Unipack": {
+"t": 636,
+"s": "main",
+"d": 196
+},
+"Glaxo Smith Kline": {
+"t": 1817,
+"s": "main",
+"d": 196
+},
+"Abou Kir Fertilizers": {
+"t": 3982,
+"s": "main"
+},
+"Tenth Of Ramadan Pharmaceutical Industries&Diagnostic-Rameda": {
+"t": 1980,
+"s": "main",
+"d": 196
+},
+"Egyptian Chemical Industries (Kima)": {
+"t": 1594,
+"s": "main"
+},
+"Misr Chemical Industries": {
+"t": 667,
+"s": "main",
+"d": 196
+},
+"Extracted Oils": {
+"t": 782,
+"s": "main",
+"d": 196
+},
+"Sabaa International Company for Pharmaceutical and Chemical": {
+"t": 1274,
+"s": "main",
+"d": 196
+},
+"Arab Pharmaceuticals": {
+"t": 302,
+"s": "main",
+"d": 196
+},
+"El-Nile Co. For Pharmaceuticals And Chemical Industries": {
+"t": 2651,
+"s": "main",
+"d": 196
+},
+"Alexandria Pharmaceuticals": {
+"t": 234,
+"s": "main",
+"d": 196
+},
+"Memphis Pharmaceuticals": {
+"t": 1656,
+"s": "main",
+"d": 196
+},
+"Egyptian Financial & Industrial": {
+"t": 565,
+"s": "main",
+"d": 196
+},
+"Cairo Pharmaceuticals": {
+"t": 304,
+"s": "main",
+"d": 196
+},
+"Kafr El Zayat Pesticides": {
+"t": 404,
+"s": "main",
+"d": 196
+},
+"Misr Oils & Soap": {
+"t": 413,
+"s": "main",
+"d": 196
+},
+"FERCHEM MISR CO. FOR FERTILLIZERS & CHEMICALS": {
+"t": 415,
+"s": "main"
+},
+"Natural Gas & Mining Project (Egypt Gas)": {
+"t": 504,
+"s": "main",
+"d": 196
+},
+"Misr Fertilizers Production Company - Mopco": {
+"t": 2824,
+"s": "main"
+},
+"Rubex International for Plastic and Acrylic Manufacturing": {
+"t": 947,
+"s": "main",
+"d": 196
+},
+"El Ezz Porcelain (Gemma)": {
+"t": 248,
+"s": "main",
+"d": 196
+},
+"Arabian Cement Company": {
+"t": 1908,
+"s": "main"
+},
+"Ceramic & Porcelain": {
+"t": 642,
+"s": "main"
+},
+"The Arab Ceramic CO.- Ceramica Remas": {
+"t": 779,
+"s": "main",
+"d": 196
+},
+"Lecico Egypt": {
+"t": 687,
+"s": "main",
+"d": 195
+},
+"South Valley Cement": {
+"t": 1930,
+"s": "main",
+"d": 196
+},
+"Misr Beni Suef Cement": {
+"t": 947,
+"s": "main"
+},
+"Misr Cement (Qena)": {
+"t": 1181,
+"s": "main"
+},
+"Sinai Cement": {
+"t": 1157,
+"s": "main"
+},
+"Medical Packaging Company": {
+"t": 738,
+"s": "main",
+"d": 196
+},
+"Arab Aluminum": {
+"t": 469,
+"s": "main",
+"d": 196
+},
+"Misr National Steel - Ataqa": {
+"t": 1321,
+"s": "main",
+"d": 196
+},
+"Egypt Aluminum": {
+"t": 2905,
+"s": "main"
+},
+"Arabian Metal Industries And Industrial Investments": {
+"t": 672,
+"s": "main",
+"d": 196
+},
+"Engineering Industries (ICON)": {
+"t": 488,
+"s": "main"
+},
+"ELSWEDY ELECTRIC": {
+"t": 1683,
+"s": "main"
+},
+"El Arabia Engineering Industries": {
+"t": 501,
+"s": "main",
+"d": 196
+},
+"Electro Cable Egypt": {
+"t": 1525,
+"s": "main",
+"d": 196
+},
+"Future Care for Medical Industries - FCMI": {
+"t": 1047,
+"s": "main",
+"d": 44
+},
+"Gadwa For Industrial Development": {
+"t": 821,
+"s": "main",
+"d": 196
+},
+"Egyptian Transport & Commercial Services Co. -EGYTRANS NOSCO": {
+"t": 834,
+"s": "main",
+"d": 196
+},
+"Alexandria Containers and goods": {
+"t": 1259,
+"s": "main"
+},
+"Maridive & oil services": {
+"t": 138,
+"s": "main",
+"d": 196
+},
+"Canal Shipping Agencies": {
+"t": 636,
+"s": "main"
+},
+"Egyptian Satellites (NileSat)": {
+"t": 12,
+"s": "main",
+"d": 186
+},
+"Telecom Egypt": {
+"t": 3757,
+"s": "main"
+},
+"Taqa Arabia": {
+"t": 1106,
+"s": "main"
+},
+"U Consumer Finance": {
+"t": 782,
+"s": "main",
+"d": 196
+},
+"Samad Misr -EGYFERT": {
+"t": 344,
+"s": "main",
+"d": 196
+},
+"Ibnsina Pharma": {
+"t": 2952,
+"s": "main",
+"d": 196
+},
+"International Company For Fertilizers & Chemicals": {
+"t": 750,
+"s": "main",
+"d": 196
+},
+"Misr Duty Free Shops": {
+"t": 264,
+"s": "main",
+"d": 196
+},
+"Gourmet Egypt.Com Foods": {
+"t": 1322,
+"s": "main",
+"d": 171
+},
+"MNT Tech Holding For Financial Investments": {
+"t": 7699,
+"s": "main",
+"d": 6
+},
+"Taaleem Management Services": {
+"t": 738,
+"s": "main",
+"d": 196
+},
+"GTEX For Commercial And Industrial": {
+"t": 9,
+"s": "main"
+},
+"Credit Agricole Egypt": {
+"t": 739,
+"s": "main"
+},
+"Qatar National Bank": {
+"t": 452,
+"s": "main"
+},
+"The United Bank": {
+"t": 176,
+"s": "main"
+},
+"Al Baraka Bank Egypt": {
+"t": 574,
+"s": "main"
+},
+"Abu Dhabi Islamic Bank- Egypt": {
+"t": 2793,
+"s": "main"
+},
+"Commercial International Bank-Egypt (CIB)": {
+"t": 5009,
+"s": "main"
+},
+"Societe Arabe Internationale De Banque S.A.E.": {
+"t": 2,
+"s": "main",
+"d": 212
+},
+"Egyptian Gulf Bank": {
+"t": 82,
+"s": "main"
+},
+"Suez Canal Bank S.A.E": {
+"t": 461,
+"s": "main"
+},
+"Export Development Bank of Egypt": {
+"t": 639,
+"s": "main"
+},
+"Housing & Development Bank": {
+"t": 899,
+"s": "main"
+},
+"Faisal Islamic Bank of Egypt - In EGP": {
+"t": 229,
+"s": "main"
+},
+"Faisal Islamic Bank of Egypt - In US Dollars": {
+"t": 27,
+"s": "main"
+},
+"Delta Insurance": {
+"t": 1,
+"s": "main",
+"d": 115
+},
+"Mohandes Insurance": {
+"t": 324,
+"s": "main",
+"d": 196
+},
+"Arab Real Estate Investment CO.-ALICO": {
+"t": 665,
+"s": "main",
+"d": 196
+},
+"United Housing & Development": {
+"t": 273,
+"s": "main",
+"d": 196
+},
+"El Kahera Housing": {
+"t": 847,
+"s": "main",
+"d": 196
+},
+"Development & Engineering Consultants": {
+"t": 674,
+"s": "main"
+},
+"El Shams Housing & Urbanization": {
+"t": 1040,
+"s": "main",
+"d": 196
+},
+"National Housing for Professional Syndicates": {
+"t": 488,
+"s": "main",
+"d": 196
+},
+"Gulf Canadian Real Estate Investment Co.": {
+"t": 603,
+"s": "main",
+"d": 196
+},
+"Egyptian Real Estate Group": {
+"t": 570,
+"s": "main",
+"d": 194
+},
+"Egyptians Housing Development & Reconstruction": {
+"t": 635,
+"s": "main",
+"d": 196
+},
+"Mena Touristic & Real Estate Investment": {
+"t": 215,
+"s": "main",
+"d": 196
+},
+"Gharbia Islamic Housing Development": {
+"t": 527,
+"s": "main",
+"d": 196
+},
+"Copper For Commercial Investment & Real Estate Development": {
+"t": 957,
+"s": "main",
+"d": 196
+},
+"Cairo For Investment And Real Estate Developments-CIRA Edu": {
+"t": 508,
+"s": "main",
+"d": 196
+},
+"El Obour Real Estate Investment": {
+"t": 754,
+"s": "main",
+"d": 196
+},
+"Madinet Masr For Housing and Development": {
+"t": 2187,
+"s": "main"
+},
+"Heliopolis Housing": {
+"t": 2499,
+"s": "main"
+},
+"Palm Hills Development Company": {
+"t": 3325,
+"s": "main"
+},
+"Bonyan for Development and Trade": {
+"t": 1222,
+"s": "main"
+},
+"El Arabia for Land Reclamation": {
+"t": 452,
+"s": "main",
+"d": 196
+},
+"Six of October Development & Investment (SODIC)": {
+"t": 1018,
+"s": "main"
+},
+"Arabia for Investment and Development": {
+"t": 639,
+"s": "main",
+"d": 196
+},
+"International Company For Leasing (IncoLEASE)": {
+"t": 3,
+"s": "main",
+"d": 314
+},
+"Saudi Egyptian Investment & Finance": {
+"t": 235,
+"s": "main",
+"d": 196
+},
+"Saudi Egyptian Investment & Finance $": {
+"t": 235,
+"s": "main",
+"d": 196
+},
+"ODIN Investments": {
+"t": 477,
+"s": "main",
+"d": 196
+},
+"International Co For Investment & Development": {
+"t": 268,
+"s": "main",
+"d": 196
+},
+"Arab Moltaka Investments Co": {
+"t": 545,
+"s": "main",
+"d": 196
+},
+"Concrete Fashion Group For Commercial& Industrial Investment": {
+"t": 17,
+"s": "main",
+"d": 190
+},
+"Tycoon Holding Company For Financial Investments": {
+"t": 1336,
+"s": "main",
+"d": 195
+},
+"GB Corp": {
+"t": 1849,
+"s": "main"
+},
+"Emaar Misr for Development": {
+"t": 1180,
+"s": "main"
+},
+"Amer Group Holding": {
+"t": 1821,
+"s": "main",
+"d": 196
+},
+"Al Tawfeek Leasing Company-A.T.LEASE": {
+"t": 494,
+"s": "main",
+"d": 196
+},
+"Osool ESB Securities Brokerage": {
+"t": 243,
+"s": "main",
+"d": 196
+},
+"Egyptian Arabian(Themar)Comp. For Securities&Bonds Brok. EAC": {
+"t": 402,
+"s": "main",
+"d": 196
+},
+"El Kahera El Watania Investment": {
+"t": 643,
+"s": "main",
+"d": 196
+},
+"El Ahli Investment and Development": {
+"t": 377,
+"s": "main",
+"d": 196
+},
+"Valmore Holding-EGP": {
+"t": 1652,
+"s": "main",
+"d": 196
+},
+"Valmore Holding": {
+"t": 118,
+"s": "main",
+"d": 196
+},
+"Raya Holding For Financial Investments": {
+"t": 2187,
+"s": "main"
+},
+"EFG Holding": {
+"t": 1769,
+"s": "main"
+},
+"Naeem Holding": {
+"t": 37,
+"s": "main",
+"d": 196
+},
+"Naeem Real Estate Holding Group": {
+"t": 449,
+"s": "main",
+"d": 196
+},
+"Prime Holding": {
+"t": 585,
+"s": "main",
+"d": 196
+},
+"CI Capital Holding For Financial Investments": {
+"t": 207,
+"s": "main"
+},
+"Beltone Holding": {
+"t": 1749,
+"s": "main"
+},
+"Aspire Capital Holding For Financial Investments": {
+"t": 887,
+"s": "main",
+"d": 196
+},
+"T M G Holding": {
+"t": 4957,
+"s": "main"
+},
+"B Investments Holding": {
+"t": 457,
+"s": "main",
+"d": 196
+},
+"Grand Investment Capital": {
+"t": 465,
+"s": "main",
+"d": 196
+},
+"Orascom Investment Holding": {
+"t": 1193,
+"s": "main"
+},
+"Arab Developers Holding": {
+"t": 1575,
+"s": "main",
+"d": 196
+},
+"Egyptians Real Estate Fund Certificates": {
+"t": 255,
+"s": "main",
+"d": 196
+},
+"O B Financial Holding": {
+"t": 900,
+"s": "main",
+"d": 196
+},
+"Certificates Of Odin Egyptian Equity Investment Fund-KASAB": {
+"t": 387,
+"s": "main",
+"d": 196
+},
+"A Capital Holding": {
+"t": 383,
+"s": "main",
+"d": 196
+},
+"Catalyst Partners Middle East –CPME": {
+"t": 30,
+"s": "main",
+"d": 151
+},
+"Misr Hotels": {
+"t": 369,
+"s": "main"
+},
+"Rowad Tourism (Al Rowad)": {
+"t": 386,
+"s": "main",
+"d": 196
+},
+"Orascom Development Egypt": {
+"t": 2979,
+"s": "main"
+},
+"Pyramisa Hotels": {
+"t": 132,
+"s": "main",
+"d": 196
+},
+"Egyptian for Tourism Resorts": {
+"t": 751,
+"s": "main"
+},
+"Sharm Dreams Co. for Tourism Investment": {
+"t": 365,
+"s": "main",
+"d": 196
+},
+"El Shams Pyramids For Hotels& Touristic Projects": {
+"t": 4,
+"s": "main",
+"d": 49
+},
+"Nozha International Hospital": {
+"t": 682,
+"s": "main",
+"d": 196
+},
+"Alexandria New Medical Center": {
+"t": 2087,
+"s": "main",
+"d": 196
+},
+"Cairo Educational Services": {
+"t": 670,
+"s": "main",
+"d": 196
+},
+"The Egyptian Modern Education Systems": {
+"t": 865,
+"s": "main",
+"d": 196
+},
+"Cleopatra Hospital Company": {
+"t": 1473,
+"s": "main",
+"d": 196
+},
+"Arab Co. for Asset Management And Development": {
+"t": 1396,
+"s": "main",
+"d": 196
+},
+"QALAA For Financial Investments": {
+"t": 3261,
+"s": "main"
+},
+"National Drilling": {
+"t": 3,
+"s": "main",
+"d": 32
+},
+"Contact Financial Holding": {
+"t": 394,
+"s": "main",
+"d": 196
+},
+"Egyptian Gulf Marseilia For Real Estate Investment": {
+"t": 387,
+"s": "main",
+"d": 196
+},
+"Speed Medical": {
+"t": 769,
+"s": "main",
+"d": 196
+},
+"Sues Canal Company For Technology Settling": {
+"t": 395,
+"s": "main"
+},
+"Raya Customer Experience": {
+"t": 811,
+"s": "main",
+"d": 196
+},
+"E-finance For Digital and Financial Investments": {
+"t": 2058,
+"s": "main"
+},
+"Fawry For Banking Technology And Electronic Payment": {
+"t": 4026,
+"s": "main"
+},
+"MM Group For Industry And International Trade": {
+"t": 1072,
+"s": "main"
+},
+"Egyptian Media Production City": {
+"t": 509,
+"s": "main",
+"d": 196
+},
+"TransOceans Tours": {
+"t": 15,
+"s": "main",
+"d": 173
+},
+"TAWASOA For Factoring": {
+"t": 704,
+"s": "main",
+"d": 100
+},
+"Act Financial": {
+"t": 809,
+"s": "main",
+"d": 196
+},
+"Macro Group Pharmaceuticals -Macro Capital": {
+"t": 1860,
+"s": "main",
+"d": 196
+},
+"Orascom Construction PLC": {
+"t": 2872,
+"s": "main",
+"d": 196
+}
+}
+}
